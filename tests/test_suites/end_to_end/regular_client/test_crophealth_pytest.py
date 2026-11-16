@@ -1,5 +1,6 @@
 import json
 import os
+import time
 
 import allure
 import pytest
@@ -14,7 +15,6 @@ from tests.pages.regular_client.regular_client_crophealth_page import (
 from tests.pages.regular_client.regular_field_updates_page import (
     load_locators_once as load_field_updates_locators, farm_card, farmer, farmer_list_tab,
 )
-
 
 def _save_flow(test_flow_steps):
     os.makedirs("test-flows", exist_ok=True)
@@ -37,6 +37,7 @@ class TestCropHealth:
     def test_E2E_RF_003(self, driver):
             test_flow_steps = []
             try:
+                time.sleep(3)
                 farmer_list_tab(driver, self, test_flow_steps)
                 farmer(driver, self, test_flow_steps)
                 farm_card(driver, self, test_flow_steps)

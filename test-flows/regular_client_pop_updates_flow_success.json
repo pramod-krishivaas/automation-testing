@@ -1,0 +1,58 @@
+[
+    {
+        "step": "Click Farmer list tab",
+        "status": "Success"
+    },
+    {
+        "step": "Click Farmer",
+        "status": "Success"
+    },
+    {
+        "step": "Click Farm card",
+        "status": "Success"
+    },
+    {
+        "step": "Set device location to 17.292034, 78.055317",
+        "status": "Success"
+    },
+    {
+        "step": "Click three dots icon",
+        "status": "Success"
+    },
+    {
+        "step": "Click Profile button",
+        "status": "Success"
+    },
+    {
+        "step": "Click pop update tab",
+        "status": "Success"
+    },
+    {
+        "step": "Click plus icon",
+        "status": "Success"
+    },
+    {
+        "step": "Click calendar toggle",
+        "status": "Success"
+    },
+    {
+        "step": "Click pop event date",
+        "status": "Success"
+    },
+    {
+        "step": "Click pop update button",
+        "status": "Success"
+    },
+    {
+        "step": "Click camera icon",
+        "status": "Success"
+    },
+    {
+        "step": "Click Image capture icon",
+        "status": "Success"
+    },
+    {
+        "step": "Enter Image Comment",
+        "status": "Success"
+    }
+]

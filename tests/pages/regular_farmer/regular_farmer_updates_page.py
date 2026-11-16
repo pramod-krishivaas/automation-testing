@@ -49,6 +49,7 @@ def load_locators_once(self, request):
     request.cls.video_capture_icon_xpath = resolve("video_capture_icon")
     request.cls.stop_video_capture_icon_xpath = resolve("stop_video_capture_icon")
     request.cls.audio_capture_icon_xpath = resolve("audio_capture_icon")
+    request.cls.audio_stop_icon_xpath = resolve("audio_stop_icon")
     request.cls.image_comment_inp_xpath = resolve("image_comment_inp")
     request.cls.cancel_image_comment_btn_xpath = resolve("cancel_image_comment_btn")
     request.cls.continue_btn_xpath = resolve("continue_btn")
@@ -114,6 +115,14 @@ def audio_capture_icon(driver, obj, test_flow_steps):
         ):
             pytest.fail("Could not find or click the 'Audio capture icon' button.")
         test_flow_steps.append({"step": "Click Audio capture icon", "status": "Success"})
+
+def audio_stop_icon(driver, obj, test_flow_steps):
+    with allure.step("1. Click audio stop icon"):
+        if not smart_click(
+            driver, "Audio stop icon", obj.audio_stop_icon_xpath, "Audio stop icon"
+        ):
+            pytest.fail("Could not find or click the 'Audio stop icon' button.")
+        test_flow_steps.append({"step": "Click Audio stop icon", "status": "Success"})
 
 def image_comment_input(driver, obj, test_flow_steps):
     with allure.step("1. Enter Image Comment"):

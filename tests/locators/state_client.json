@@ -25,6 +25,11 @@
       "submit_button_add_farmer": "Submit",
       "cancel_button_add_farmer": "Cancel"
     },
+    "add_farm_screen": {
+      "add_farm_btn": "Add Farm",
+      "submit_button_add_farm": "button-submit",
+      "cancel_button_add_farm": "button-cancel"
+    },
     "add_crop_screen": {
       "crop_name_dropdown": "Crop Name dropdown",
       "perennial_crop_name_item": "Arecanut",
@@ -70,6 +75,11 @@
       "field_agent_dropdown": "(//android.widget.TextView[@text=\"\"])[2]",
       "submit_button_add_farmer": "submit-input",
       "cancel_button_add_farmer": "cancel-input"
+    },
+    "add_farm_screen": {
+      "add_farm_btn": "//android.view.ViewGroup[@content-desc=\"Add Farm\"]",
+      "submit_button_add_farm": "button-submit",
+      "cancel_button_add_farm": "button-cancel"
     },
     "add_crop_screen": {
       "crop_name_dropdown": "crop-name-dropdown",
@@ -119,7 +129,9 @@
       "select_bund": "(//android.view.View[@content-desc=\"Google Map\"]/android.view.View[@content-desc=\"Map Marker\"])[12]",
       "confirm_bunds_selection_button": "//android.view.ViewGroup[@content-desc=\"Confirm Boundary\"]",
       "select_survey_button": "//android.widget.ScrollView/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup[1]/android.view.ViewGroup[1]",
-      "search_by_survey_number_option": "//android.widget.EditText[@text=\"Search by survey, lat-long\"]"
+      "search_by_survey_number_option": "//android.widget.EditText[@text=\"Search by survey, lat-long\"]",
+      "back_arrow_icon": "//android.widget.Button[@content-desc=\"farm-list-back-button\"]",
+      "fr_back_arrow_icon": "//android.widget.Button[@content-desc=\"farm-list-back-button\"]"
     },
     "add_farmer_screen": {
       "add_farmer_name": "//android.widget.EditText[@content-desc=\"Farmer Name input field, mandatory\"]",
@@ -133,7 +145,7 @@
     },
     "add_farm_screen": {
       "add_farm_btn": "//android.view.ViewGroup[@content-desc=\"Add Farm\"]",
-      "submit_button_add_farm": "//android.view.ViewGroup[@content-desc=\"Submit\"]",
+      "submit_button_add_farm": "//android.widget.Button[@content-desc=\"button-submit\"]",
       "cancel_button_add_farm": "//android.view.ViewGroup[@content-desc=\"Cancel\"]"
     },
     "add_crop_screen": {

@@ -30,6 +30,10 @@ class TestFieldUpdates:
     def test_E2E_RC_005(self, driver):
             test_flow_steps = []
             try:
+                # farmer_list_tab(driver, self, test_flow_steps)
+                # farmer(driver, self, test_flow_steps)
+                # farm_card(driver, self, test_flow_steps)
+
                 set_run_location(driver, self, test_flow_steps)
                 navigation_icon(driver, self, test_flow_steps)
                 image_capture_icon(driver, self, test_flow_steps)
@@ -39,6 +43,7 @@ class TestFieldUpdates:
                 time.sleep(3) # Wait for audio recording to complete
                 audio_capture_icon(driver, self, test_flow_steps)
                 video_capture_icon(driver, self, test_flow_steps)
+                time.sleep(3)
                 stop_video_capture_icon(driver, self, test_flow_steps)
                 save_btn(driver, self, test_flow_steps)
 

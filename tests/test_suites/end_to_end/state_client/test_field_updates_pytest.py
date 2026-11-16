@@ -27,6 +27,7 @@ class TestFieldUpdates:
     def test_E2E_SC_005(self, driver):
             test_flow_steps = []
             try:
+                time.sleep(3)  # Wait for the app to load completely
                 farmer_list_tab(driver, self, test_flow_steps)
                 farmer(driver, self, test_flow_steps)
                 farm_card(driver, self, test_flow_steps)

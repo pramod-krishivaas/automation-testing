@@ -58,6 +58,8 @@ def load_locators_once(self, request):
     request.cls.add_button_dashboard_xpath = resolve("dashboard_screen", "add_button_dashboard")
     request.cls.add_new_farmer_option_xpath = resolve("dashboard_screen", "add_new_farmer_option")
     request.cls.only_add_farmer_button_xpath = resolve("dashboard_screen", "only_add_farmer_button")
+    request.cls.fr_back_arrow_icon_xpath = resolve("dashboard_screen", "fr_back_arrow_icon")  
+
 
     # ── add farmer screen ────────────────────────────────────────────────────
     request.cls.add_farmer_name_xpath = resolve("add_farmer_screen", "add_farmer_name")
@@ -449,6 +451,15 @@ def save_boundary_button(driver, obj, test_flow_steps):
         ):
             pytest.fail("Could not find or click the 'Save boundary' button.")
         test_flow_steps.append({"step": "Click Save boundary", "status": "Success"})
+
+def fr_back_arrow_icon(driver, obj, test_flow_steps):
+    with allure.step("1. Click Back Arrow Icon"):
+        if not smart_click(
+            driver, "Back Arrow Icon", obj.fr_back_arrow_icon_xpath, "Back Arrow"
+        ):
+            pytest.fail("Could not find or click the 'Back Arrow' icon.")
+        test_flow_steps.append({"step": "Click Back Arrow Icon", "status": "Success"})
+
 
 def _map_area(driver, box):
     """The boundary's area on screen, to compare before and after tapping."""

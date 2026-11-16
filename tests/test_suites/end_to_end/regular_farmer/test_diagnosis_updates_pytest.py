@@ -31,7 +31,7 @@ class TestDiagnosisUpdates:
     def test_E2E_RF_005(self, driver):
             test_flow_steps = []
             try:
-                farm_card(driver, self, test_flow_steps)
+                # farm_card(driver, self, test_flow_steps)
                 set_run_location(driver, self, test_flow_steps)
                 diagnosis_icon(driver, self, test_flow_steps)
                 select_crop_name(driver, self, test_flow_steps)

@@ -46,7 +46,7 @@ def load_locators_once(self, request):
     request.cls.diagnosis_icon_xpath = resolve("diagnosis_icon")
     request.cls.farm_card_xpath = resolve("regular_fr_farm_card")
     request.cls.navigation_icon_xpath = resolve("navigation_icon")
-    request.cls.select_crop_name_xpath = resolve("fr_select_crop_name")
+    request.cls.select_crop_name_xpath = resolve("select_crop_name")
     request.cls.ok_btn_xpath = resolve("ok")
     request.cls.confirm_btn_xpath = resolve("confirm_btn")
     request.cls.camera_icon_xpath = resolve("camera_icon")
@@ -97,7 +97,7 @@ def diagnosis_icon(driver, obj, test_flow_steps):
 def select_crop_name(driver, obj, test_flow_steps):
     with allure.step("1. Select crop name"):
         if not smart_click(
-            driver, "Select crop name", obj.select_crop_name_xpath, "Select crop name"
+            driver, "Select crop name", obj.select_crop_name_xpath, "Green Chilli"
         ):
             pytest.fail("Could not find or click the 'Select crop name' button.")
         test_flow_steps.append({"step": "Select crop name", "status": "Success"})

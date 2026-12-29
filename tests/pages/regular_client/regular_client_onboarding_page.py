@@ -51,6 +51,8 @@ def load_locators_once(self, request):
     request.cls.add_button_dashboard_xpath = resolve("dashboard_screen", "add_button_dashboard")
     request.cls.add_new_farmer_option_xpath = resolve("dashboard_screen", "add_new_farmer_option")
     request.cls.only_add_farmer_button_xpath = resolve("dashboard_screen", "only_add_farmer_button")
+    request.cls.only_add_farm_button_xpath = resolve("dashboard_screen", "back_arrow_icon")
+    request.cls.back_arrow_icon_xpath = resolve("dashboard_screen", "back_arrow_icon")  
 
     # ── add farmer screen ────────────────────────────────────────────────────
     request.cls.add_farmer_name_xpath = resolve("add_farmer_screen", "add_farmer_name")
@@ -86,6 +88,7 @@ def load_locators_once(self, request):
     request.cls.inter_crop_sowing_date_xpath = resolve("add_crop_screen", "inter_crop_sowing_date")
     request.cls.inter_crop_name_search_input_xpath = resolve("add_crop_screen", "inter_crop_search_input")
     request.cls.crop_name_search_input_xpath = resolve("add_crop_screen", "crop_search_input")
+    request.cls.skip_button_xpath = resolve("add_crop_screen", "skip_crop_button")
 
 
     # ─────── draw boundary screen ─────────────────────────────────────────────────────────────────────
@@ -129,6 +132,14 @@ def add_farmer_button(driver, obj, test_flow_steps):
         ):
             pytest.fail("Could not find or click the 'Add Farmer' button.")
         test_flow_steps.append({"step": "Click Add Farmer button", "status": "Success"})
+
+def back_arrow_icon(driver, obj, test_flow_steps):
+    with allure.step("1. Click Back Arrow Icon"):
+        if not smart_click(
+            driver, "Back Arrow Icon", obj.back_arrow_icon_xpath, "Back Arrow"
+        ):
+            pytest.fail("Could not find or click the 'Back Arrow' icon.")
+        test_flow_steps.append({"step": "Enter Farmer Name", "status": "Success"})
 
 def add_farmer_name_input(driver, obj, test_flow_steps):
     with allure.step("1. Enter Farmer Name"):
@@ -241,10 +252,10 @@ def crop_name_search_input(driver, obj, test_flow_steps):
 def inter_crop_name_search_input(driver, obj, test_flow_steps):
     with allure.step("1. Enter Inter-Crop Name"):
         if not set_input_value(
-            driver, obj.inter_crop_name_search_input_xpath, "Bengal Gram", element_name="Inter-Crop Name input"
+            driver, obj.inter_crop_name_search_input_xpath, "Bengal Gram", element_name="Inter-Crop Name search input"
         ):
-            pytest.fail("Could not find or interact with the 'Inter-Crop Name' input field.")
-        test_flow_steps.append({"step": "Enter Inter-Crop Name", "status": "Success"})
+            pytest.fail("Could not find or interact with the 'Inter-Crop Name search' input field.")
+        test_flow_steps.append({"step": "Enter Inter-Crop Name search", "status": "Success"})
 
 def plantation_date(driver, obj, test_flow_steps):
     with allure.step("6. Click Plantation Date input"):

@@ -13,7 +13,8 @@
       "select_bund": "(//android.view.View[@content-desc=\"Map Marker\"])[4]",
       "confirm_bunds_selection_button": "Confirm Boundary",
       "select_survey_button": "select_survey_button",
-      "search_by_survey_number_option": "search_by_survey_number_option"
+      "search_by_survey_number_option": "search_by_survey_number_option",
+      "back_arrow_icon": "//android.widget.ImageButton[@content-desc=\"Back\"] | //android.view.ViewGroup[@content-desc=\"Back\"] | //android.widget.TextView[@text=\"‹\"]"
     },
     "add_farmer_screen": {
       "add_farmer_name": "Farmer Name input field, mandatory",
@@ -22,7 +23,8 @@
       "search_business_unit": "//android.widget.Button[@content-desc=\"Please select a business unit\"]",
       "field_agent_dropdown": "(//android.widget.TextView[@text=\"\"])[2]",
       "submit_button_add_farmer": "Submit",
-      "cancel_button_add_farmer": "Cancel"
+      "cancel_button_add_farmer": "Cancel",
+      "field_agent_dropdown_item": "//android.view.ViewGroup[contains(@content-desc,\"Pramod FA\")] | //android.widget.TextView[@text=\"Pramod FA\"]"
     },
     "add_crop_screen": {
       "crop_name_dropdown": "Crop Name dropdown",
@@ -36,7 +38,22 @@
       "sowing_date": "(//android.widget.TextView[@text=\"\"])[2]",
       "calendar_ok_button": "//android.widget.Button[@resource-id=\"android:id/button1\"]",
       "transplanted_date": "(//android.widget.TextView[@text=\"\"])[1]",
-      "plantation_date": "Plantation Date *, --/--/----, "
+      "plantation_date": "Plantation Date *, --/--/----, ",
+      "crop_search_input": "//android.widget.EditText",
+      "perennial_crop_name_item": "//android.view.ViewGroup[contains(@content-desc,\"Arecanut\")] | //android.widget.TextView[@text=\"Arecanut\"]",
+      "seasonal_crop_name_item": "//android.view.ViewGroup[contains(@content-desc,\"Paddy\")] | //android.widget.TextView[@text=\"Paddy\"]",
+      "inter_crop_name_dropdown": "//android.widget.TextView[@text=\"Search Inter Crop Name\"]",
+      "inter_crop_name": "//*[contains(@text, 'Bengal Gram') or contains(@content-desc, 'Bengal Gram')]",
+      "inter_crop_short_duration_button": "//android.view.ViewGroup[@content-desc=\"Short (90 Days)\"]",
+      "inter_crop_sowing_date": "//android.widget.TextView[@text=\"Inter-Crop Sowing Date\"]",
+      "inter_crop_search_input": "//android.widget.EditText",
+      "skip_crop_button": "//android.widget.TextView[@text=\"Skip\"] | //android.view.ViewGroup[@content-desc=\"Skip\"] | //android.widget.Button[@text=\"Skip\"]"
+    },
+    "draw_boundary_screen": {
+      "draw_boundary_button": "//android.view.ViewGroup[@content-desc=\"Draw boundary\"] | //android.widget.TextView[@text=\"Draw boundary\"]",
+      "save_boundary_button": "//android.view.ViewGroup[@content-desc=\"Save boundary\"] | //android.widget.TextView[@text=\"Save boundary\"]",
+      "search-input": "//android.widget.EditText",
+      "search-result": "//android.view.ViewGroup[contains(@content-desc,\"Search result\")] | //android.widget.TextView[contains(@text,\"Medak\")]"
     }
   },
   "element_ids": {
@@ -53,7 +70,8 @@
       "select_bund": "(//android.view.View[@content-desc=\"Map Marker\"])[4]",
       "confirm_bunds_selection_button": "confirm_bunds_selection_button",
       "select_survey_button": "select_survey_button",
-      "search_by_survey_number_option": "search_by_survey_number_option"
+      "search_by_survey_number_option": "search_by_survey_number_option",
+      "back_arrow_icon": "//android.widget.ImageButton[@content-desc=\"Back\"] | //android.view.ViewGroup[@content-desc=\"Back\"] | //android.widget.TextView[@text=\"‹\"]"
     },
     "add_farmer_screen": {
       "add_farmer_name": "farmer-name-input",
@@ -62,7 +80,8 @@
       "search_business_unit": "//android.widget.Button[@content-desc=\"Please select a business unit\"]",
       "field_agent_dropdown": "(//android.widget.TextView[@text=\"\"])[2]",
       "submit_button_add_farmer": "submit-input",
-      "cancel_button_add_farmer": "cancel-input"
+      "cancel_button_add_farmer": "cancel-input",
+      "field_agent_dropdown_item": "//android.view.ViewGroup[contains(@content-desc,\"Pramod FA\")] | //android.widget.TextView[@text=\"Pramod FA\"]"
     },
     "add_crop_screen": {
       "crop_name_dropdown": "crop-name-dropdown",
@@ -76,7 +95,22 @@
       "sowing_date": "(//android.widget.TextView[@text=\"\"])[2]",
       "calendar_ok_button": "//android.widget.Button[@resource-id=\"android:id/button1\"]",
       "transplanted_date": "(//android.widget.TextView[@text=\"\"])[1]",
-      "plantation_date": "plantation-date-date-picker"
+      "plantation_date": "plantation-date-date-picker",
+      "crop_search_input": "//android.widget.EditText",
+      "perennial_crop_name_item": "//android.view.ViewGroup[contains(@content-desc,\"Arecanut\")] | //android.widget.TextView[@text=\"Arecanut\"]",
+      "seasonal_crop_name_item": "//android.view.ViewGroup[contains(@content-desc,\"Paddy\")] | //android.widget.TextView[@text=\"Paddy\"]",
+      "inter_crop_name_dropdown": "//android.widget.TextView[@text=\"Search Inter Crop Name\"]",
+      "inter_crop_name": "//*[contains(@text, 'Bengal Gram') or contains(@content-desc, 'Bengal Gram')]",
+      "inter_crop_short_duration_button": "//android.view.ViewGroup[@content-desc=\"Short (90 Days)\"]",
+      "inter_crop_sowing_date": "//android.widget.TextView[@text=\"Inter-Crop Sowing Date\"]",
+      "inter_crop_search_input": "//android.widget.EditText",
+      "skip_crop_button": "//android.widget.TextView[@text=\"Skip\"] | //android.view.ViewGroup[@content-desc=\"Skip\"] | //android.widget.Button[@text=\"Skip\"]"
+    },
+    "draw_boundary_screen": {
+      "draw_boundary_button": "//android.view.ViewGroup[@content-desc=\"Draw boundary\"] | //android.widget.TextView[@text=\"Draw boundary\"]",
+      "save_boundary_button": "//android.view.ViewGroup[@content-desc=\"Save boundary\"] | //android.widget.TextView[@text=\"Save boundary\"]",
+      "search-input": "//android.widget.EditText",
+      "search-result": "//android.view.ViewGroup[contains(@content-desc,\"Search result\")] | //android.widget.TextView[contains(@text,\"Medak\")]"
     }
   },
   "xpath_locators": {
@@ -94,7 +128,8 @@
       "select_bund": "(//android.view.View[@content-desc=\"Map Marker\"])[4]",
       "confirm_bunds_selection_button": "//android.view.ViewGroup[@content-desc=\"Confirm Boundary\"]",
       "select_survey_button": "//android.widget.ScrollView/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup[1]/android.view.ViewGroup[1]",
-      "search_by_survey_number_option": "//android.widget.EditText[@text=\"Search by survey, lat-long\"]"
+      "search_by_survey_number_option": "//android.widget.EditText[@text=\"Search by survey, lat-long\"]",
+      "back_arrow_icon": "//android.widget.ImageButton[@content-desc=\"Back\"] | //android.view.ViewGroup[@content-desc=\"Back\"] | //android.widget.TextView[@text=\"‹\"]"
     },
     "add_farmer_screen": {
       "add_farmer_name": "//android.widget.EditText[@content-desc=\"Farmer Name input field, mandatory\"]",
@@ -103,7 +138,8 @@
       "search_business_unit": "//android.widget.Button[@content-desc=\"Please select a business unit\"]",
       "field_agent_dropdown": "(//android.widget.TextView[@text=\"\"])[2]",
       "submit_button_add_farmer": "//android.view.ViewGroup[@content-desc=\"Submit\"]",
-      "cancel_button_add_farmer": "//android.view.ViewGroup[@content-desc=\"Cancel\"]"
+      "cancel_button_add_farmer": "//android.view.ViewGroup[@content-desc=\"Cancel\"]",
+      "field_agent_dropdown_item": "//android.view.ViewGroup[contains(@content-desc,\"Pramod FA\")] | //android.widget.TextView[@text=\"Pramod FA\"]"
     },
     "add_farm_screen": {
       "farm_name_input": "//android.widget.EditText[@content-desc=\"Farm Name input field, mandatory\"]",
@@ -127,7 +163,22 @@
       "plantation_date": "//android.view.ViewGroup[@content-desc=\"Plantation Date *, --/--/----, \"]",
       "inter_crop_dropdown": "//android.widget.TextView[@text=\"Search Inter Crop Name\"]",
       "inter_crop_option": "//*[contains(@text, 'Bananas')]",
-      "inter_sowing_date_input": "//android.widget.TextView[@text=\"Inter-Crop Sowing Date\"]"
+      "inter_sowing_date_input": "//android.widget.TextView[@text=\"Inter-Crop Sowing Date\"]",
+      "crop_search_input": "//android.widget.EditText",
+      "perennial_crop_name_item": "//android.view.ViewGroup[contains(@content-desc,\"Arecanut\")] | //android.widget.TextView[@text=\"Arecanut\"]",
+      "seasonal_crop_name_item": "//android.view.ViewGroup[contains(@content-desc,\"Paddy\")] | //android.widget.TextView[@text=\"Paddy\"]",
+      "inter_crop_name_dropdown": "//android.widget.TextView[@text=\"Search Inter Crop Name\"]",
+      "inter_crop_name": "//*[contains(@text, 'Bengal Gram') or contains(@content-desc, 'Bengal Gram')]",
+      "inter_crop_short_duration_button": "//android.view.ViewGroup[@content-desc=\"Short (90 Days)\"]",
+      "inter_crop_sowing_date": "//android.widget.TextView[@text=\"Inter-Crop Sowing Date\"]",
+      "inter_crop_search_input": "//android.widget.EditText",
+      "skip_crop_button": "//android.widget.TextView[@text=\"Skip\"] | //android.view.ViewGroup[@content-desc=\"Skip\"] | //android.widget.Button[@text=\"Skip\"]"
+    },
+    "draw_boundary_screen": {
+      "draw_boundary_button": "//android.view.ViewGroup[@content-desc=\"Draw boundary\"] | //android.widget.TextView[@text=\"Draw boundary\"]",
+      "save_boundary_button": "//android.view.ViewGroup[@content-desc=\"Save boundary\"] | //android.widget.TextView[@text=\"Save boundary\"]",
+      "search-input": "//android.widget.EditText",
+      "search-result": "//android.view.ViewGroup[contains(@content-desc,\"Search result\")] | //android.widget.TextView[contains(@text,\"Medak\")]"
     }
   }
 }

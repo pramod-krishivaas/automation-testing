@@ -179,6 +179,74 @@
       "save_boundary_button": "//android.view.ViewGroup[@content-desc=\"Save boundary\"] | //android.widget.TextView[@text=\"Save boundary\"]",
       "search-input": "//android.widget.EditText",
       "search-result": "//android.view.ViewGroup[contains(@content-desc,\"Search result\")] | //android.widget.TextView[contains(@text,\"Medak\")]"
+    },
+    "farmer_filter_screen": {
+      "year_filter": "//*[@content-desc=\"Year\" or @text=\"Year\"]",
+      "season_filter": "//*[@content-desc=\"Season\" or @text=\"Season\"]",
+      "business_unit_filter": "//*[@content-desc=\"Business Unit\" or @text=\"Business Unit\"]",
+      "location_filter": "//*[@content-desc=\"Location\" or @text=\"Location\"]",
+      "role_filter": "//*[@content-desc=\"Role Level\" or @text=\"Role Level\"]",
+      "crop_filter": "//*[@content-desc=\"Crop\" or @text=\"Crop\"]",
+      "active_tab": "//android.view.ViewGroup[@content-desc=\"Active\"]",
+      "pending_tab": "//android.view.ViewGroup[@content-desc=\"Pending\"]",
+      "historical_tab": "//android.view.ViewGroup[@content-desc=\"Historical\"]",
+      "search_input": "//android.widget.EditText[contains(@content-desc,\"Search\") or contains(@text,\"Search\")]",
+      "apply": "//*[@content-desc=\"Apply\" or @text=\"Apply\"]",
+      "search": "//*[@content-desc=\"Search\" or @text=\"Search\"]",
+      "clear_all": "//*[contains(@content-desc,\"Clear\") or contains(@text,\"Clear\")]",
+      "reset": "//*[@content-desc=\"Reset\" or @text=\"Reset\"]",
+      "no_data_found": "//*[contains(@text,\"No data found\") or contains(@content-desc,\"No data found\")]",
+      "total_records": "//*[contains(@text,\"Total Records\") or contains(@content-desc,\"Total Records\")]"
+    },
+    "farmer_search_screen": {
+      "mobile_input": "//android.widget.EditText[contains(@content-desc,\"Mobile\") or contains(@content-desc,\"Phone\") or contains(@text,\"Mobile\")]",
+      "search_farmer": "//*[@content-desc=\"Search Farmer\" or @text=\"Search Farmer\"]",
+      "add_existing_farmer": "//*[@content-desc=\"Add Existing Farmer\" or @text=\"Add Existing Farmer\"]",
+      "add_new_farmer": "//*[@content-desc=\"Add New Farmer\" or @text=\"Add New Farmer\"]",
+      "no_farmer_found": "//*[contains(@text,\"No Farmer found\") or contains(@content-desc,\"No Farmer found\")]",
+      "view_existing_farms": "//*[@content-desc=\"View Existing Farms\" or @text=\"View Existing Farms\"]",
+      "move_to_new_season": "//*[@content-desc=\"Move to new Season\" or @text=\"Move to new Season\"]"
+    },
+    "confirmation_screen": {
+      "yes": "//*[@content-desc=\"Yes\" or @text=\"Yes\"]",
+      "no": "//*[@content-desc=\"No\" or @text=\"No\"]",
+      "confirm": "//*[@content-desc=\"Confirm\" or @text=\"Confirm\"]",
+      "delete": "//*[@content-desc=\"Delete\" or @text=\"Delete\"]",
+      "cancel": "//*[@content-desc=\"Cancel\" or @text=\"Cancel\"]"
+    },
+    "navigation_screen": {
+      "bottom_dashboard": "//android.view.ViewGroup[@content-desc=\"Dashboard\"]",
+      "bottom_farmer": "//android.view.ViewGroup[@content-desc=\"Farmer\"]",
+      "bottom_crops": "//android.view.ViewGroup[@content-desc=\"Crops\"]",
+      "hamburger_menu": "//*[@content-desc=\"Menu\" or @content-desc=\"Hamburger\" or @text=\"Menu\"]",
+      "back": "//*[@content-desc=\"Back\" or @text=\"Back\"]",
+      "profile_settings": "//*[@content-desc=\"Profile Settings\" or @text=\"Profile Settings\"]",
+      "progressive_farmer": "//*[@content-desc=\"Progressive Farmer\" or contains(@text,\"Progressive Farmer\")]"
+    },
+    "pending_farms_screen": {
+      "pending_farms_tab": "//*[@content-desc=\"Pending Farms\" or @text=\"Pending Farms\"]",
+      "type_dropdown": "//*[@content-desc=\"Type\" or @text=\"Type\"]",
+      "only_farms": "//*[@content-desc=\"Only Farms\" or @text=\"Only Farms\"]",
+      "farms_with_no_crops": "//*[@content-desc=\"Farms With No Crops\" or @text=\"Farms With No Crops\"]",
+      "farms_with_no_boundary": "//*[@content-desc=\"Farms With No Boundary\" or @text=\"Farms With No Boundary\"]",
+      "three_dots": "(//*[@content-desc=\"More\" or @content-desc=\"Menu\"])[1]"
+    },
+    "three_dot_menu": {
+      "three_dots": "(//*[@content-desc=\"More\" or @content-desc=\"Menu\" or @content-desc=\"Three dots\"])[1]",
+      "overview": "//*[@content-desc=\"Overview\" or @text=\"Overview\"]",
+      "edit_farm": "//*[@content-desc=\"Edit Farm\" or @text=\"Edit Farm\"]",
+      "delete_farm": "//*[@content-desc=\"Delete Farm\" or @text=\"Delete Farm\"]",
+      "edit_crop": "//*[@content-desc=\"Edit Crop\" or @text=\"Edit Crop\"]",
+      "delete_crop": "//*[@content-desc=\"Delete Crop\" or @text=\"Delete Crop\"]",
+      "add_crop": "//*[@content-desc=\"Add Crop\" or @text=\"Add Crop\"]",
+      "add_boundary": "//*[@content-desc=\"Add Boundary\" or @text=\"Add Boundary\"]",
+      "edit_boundary": "//*[@content-desc=\"Edit Boundary\" or @text=\"Edit Boundary\"]"
+    },
+    "offline_sync_screen": {
+      "offline_indicator": "//*[contains(@text,\"Offline\") or contains(@content-desc,\"Offline\")]",
+      "saved_locally": "//*[contains(@text,\"saved locally\") or contains(@content-desc,\"saved locally\")]",
+      "sync_pending": "//*[contains(@text,\"pending sync\") or contains(@text,\"Sync\") or contains(@content-desc,\"Sync\")]",
+      "retry_sync": "//*[@content-desc=\"Retry\" or @text=\"Retry\"]"
     }
   }
 }

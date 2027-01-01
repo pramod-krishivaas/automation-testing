@@ -100,6 +100,42 @@ def load_locators_once(self, request):
     request.cls.search_input_xpath = resolve("draw_boundary_screen", "search-input")
     request.cls.search_result_xpath = resolve("draw_boundary_screen", "search-result")
 
+    # ── navigation ───────────────────────────────────────────────────────────
+    request.cls.dashboard_tab_xpath = resolve("navigation_screen", "bottom_dashboard")
+    request.cls.farmer_tab_xpath = resolve("navigation_screen", "bottom_farmer")
+    request.cls.crops_tab_xpath = resolve("navigation_screen", "bottom_crops")
+    request.cls.active_tab_xpath = resolve("farmer_filter_screen", "active_tab")
+    request.cls.pending_tab_xpath = resolve("farmer_filter_screen", "pending_tab")
+    request.cls.historical_tab_xpath = resolve("farmer_filter_screen", "historical_tab")
+    request.cls.farmer_search_input_xpath = resolve("farmer_filter_screen", "search_input")
+    request.cls.year_filter_xpath = resolve("farmer_filter_screen", "year_filter")
+    request.cls.season_filter_xpath = resolve("farmer_filter_screen", "season_filter")
+    request.cls.business_unit_filter_xpath = resolve("farmer_filter_screen", "business_unit_filter")
+    request.cls.location_filter_xpath = resolve("farmer_filter_screen", "location_filter")
+    request.cls.role_filter_xpath = resolve("farmer_filter_screen", "role_filter")
+    request.cls.crop_filter_xpath = resolve("farmer_filter_screen", "crop_filter")
+    request.cls.filter_apply_xpath = resolve("farmer_filter_screen", "apply")
+    request.cls.filter_search_xpath = resolve("farmer_filter_screen", "search")
+    request.cls.clear_all_filters_xpath = resolve("farmer_filter_screen", "clear_all")
+    request.cls.reset_filters_xpath = resolve("farmer_filter_screen", "reset")
+
+    # ── pending farms and three-dot menus ───────────────────────────────────
+    request.cls.hamburger_menu_xpath = resolve("navigation_screen", "hamburger_menu")
+    request.cls.pending_farms_tab_xpath = resolve("pending_farms_screen", "pending_farms_tab")
+    request.cls.type_dropdown_xpath = resolve("pending_farms_screen", "type_dropdown")
+    request.cls.only_farms_xpath = resolve("pending_farms_screen", "only_farms")
+    request.cls.farms_with_no_crops_xpath = resolve("pending_farms_screen", "farms_with_no_crops")
+    request.cls.farms_with_no_boundary_xpath = resolve("pending_farms_screen", "farms_with_no_boundary")
+    request.cls.three_dots_xpath = resolve("three_dot_menu", "three_dots")
+    request.cls.Overview_xpath = resolve("three_dot_menu", "overview")
+    request.cls.edit_farm_xpath = resolve("three_dot_menu", "edit_farm")
+    request.cls.delete_farm_xpath = resolve("three_dot_menu", "delete_farm")
+    request.cls.edit_crop_xpath = resolve("three_dot_menu", "edit_crop")
+    request.cls.delete_crop_xpath = resolve("three_dot_menu", "delete_crop")
+    request.cls.add_crop_xpath = resolve("three_dot_menu", "add_crop")
+    request.cls.add_boundary_xpath = resolve("three_dot_menu", "add_boundary")
+    request.cls.edit_boundary_xpath = resolve("three_dot_menu", "edit_boundary")
+
 # ===========================================================================
 # TestOnboarding class — kept for backward compatibility
 # ===========================================================================
@@ -115,6 +151,115 @@ class TestOnboarding:
 # ===========================================================================
 # Page-action helpers
 # ===========================================================================
+
+def dashboard_tab(driver, obj, test_flow_steps):
+    with allure.step("Open Dashboard tab"):
+        if not smart_click(driver, "Dashboard tab", obj.dashboard_tab_xpath, "Dashboard"):
+            pytest.fail("Could not find or click the Dashboard tab.")
+        test_flow_steps.append({"step": "Open Dashboard tab", "status": "Success"})
+
+
+def farmer_tab(driver, obj, test_flow_steps):
+    with allure.step("Open Farmer tab"):
+        if not smart_click(driver, "Farmer tab", obj.farmer_tab_xpath, "Farmer"):
+            pytest.fail("Could not find or click the Farmer tab.")
+        test_flow_steps.append({"step": "Open Farmer tab", "status": "Success"})
+
+
+def crops_tab(driver, obj, test_flow_steps):
+    with allure.step("Open Crops tab"):
+        if not smart_click(driver, "Crops tab", obj.crops_tab_xpath, "Crops"):
+            pytest.fail("Could not find or click the Crops tab.")
+        test_flow_steps.append({"step": "Open Crops tab", "status": "Success"})
+
+
+def active_tab(driver, obj, test_flow_steps):
+    with allure.step("Open Active tab"):
+        if not smart_click(driver, "Active tab", obj.active_tab_xpath, "Active"):
+            pytest.fail("Could not find or click the Active tab.")
+        test_flow_steps.append({"step": "Open Active tab", "status": "Success"})
+
+
+def pending_tab(driver, obj, test_flow_steps):
+    with allure.step("Open Pending tab"):
+        if not smart_click(driver, "Pending tab", obj.pending_tab_xpath, "Pending"):
+            pytest.fail("Could not find or click the Pending tab.")
+        test_flow_steps.append({"step": "Open Pending tab", "status": "Success"})
+
+
+def historical_tab(driver, obj, test_flow_steps):
+    with allure.step("Open Historical tab"):
+        if not smart_click(driver, "Historical tab", obj.historical_tab_xpath, "Historical"):
+            pytest.fail("Could not find or click the Historical tab.")
+        test_flow_steps.append({"step": "Open Historical tab", "status": "Success"})
+
+
+def farmer_search(driver, obj, test_flow_steps, search_text):
+    with allure.step(f"Search farmer: {search_text}"):
+        if not set_input_value(
+            driver,
+            obj.farmer_search_input_xpath,
+            search_text,
+            element_name="Farmer search input",
+        ):
+            pytest.fail("Could not enter text in the farmer search field.")
+        test_flow_steps.append({"step": f"Search farmer: {search_text}", "status": "Success"})
+
+
+def open_business_unit_filter(driver, obj, test_flow_steps):
+    with allure.step("Open Business Unit filter"):
+        if not smart_click(driver, "Business Unit filter", obj.business_unit_filter_xpath, "Business Unit"):
+            pytest.fail("Could not find or click the Business Unit filter.")
+        test_flow_steps.append({"step": "Open Business Unit filter", "status": "Success"})
+
+
+def open_location_filter(driver, obj, test_flow_steps):
+    with allure.step("Open Location filter"):
+        if not smart_click(driver, "Location filter", obj.location_filter_xpath, "Location"):
+            pytest.fail("Could not find or click the Location filter.")
+        test_flow_steps.append({"step": "Open Location filter", "status": "Success"})
+
+
+def open_role_filter(driver, obj, test_flow_steps):
+    with allure.step("Open Role Level filter"):
+        if not smart_click(driver, "Role Level filter", obj.role_filter_xpath, "Role Level"):
+            pytest.fail("Could not find or click the Role Level filter.")
+        test_flow_steps.append({"step": "Open Role Level filter", "status": "Success"})
+
+
+def open_crop_filter(driver, obj, test_flow_steps):
+    with allure.step("Open Crop filter"):
+        if not smart_click(driver, "Crop filter", obj.crop_filter_xpath, "Crop"):
+            pytest.fail("Could not find or click the Crop filter.")
+        test_flow_steps.append({"step": "Open Crop filter", "status": "Success"})
+
+
+def open_year_filter(driver, obj, test_flow_steps):
+    with allure.step("Open Year filter"):
+        if not smart_click(driver, "Year filter", obj.year_filter_xpath, "Year"):
+            pytest.fail("Could not find or click the Year filter.")
+        test_flow_steps.append({"step": "Open Year filter", "status": "Success"})
+
+
+def open_season_filter(driver, obj, test_flow_steps):
+    with allure.step("Open Season filter"):
+        if not smart_click(driver, "Season filter", obj.season_filter_xpath, "Season"):
+            pytest.fail("Could not find or click the Season filter.")
+        test_flow_steps.append({"step": "Open Season filter", "status": "Success"})
+
+
+def apply_filter(driver, obj, test_flow_steps):
+    with allure.step("Apply filter"):
+        if not smart_click(driver, "Apply filter", obj.filter_apply_xpath, "Apply"):
+            pytest.fail("Could not find or click Apply.")
+        test_flow_steps.append({"step": "Apply filter", "status": "Success"})
+
+
+def clear_all_filters(driver, obj, test_flow_steps):
+    with allure.step("Clear all filters"):
+        if not smart_click(driver, "Clear all filters", obj.clear_all_filters_xpath, "Clear"):
+            pytest.fail("Could not find or click Clear.")
+        test_flow_steps.append({"step": "Clear all filters", "status": "Success"})
 
 # ===========================================================================
 # Add Farmer Actions

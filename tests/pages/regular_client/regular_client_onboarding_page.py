@@ -25,7 +25,7 @@ sys.dont_write_bytecode = True
 
 def load_locators_once(self, request):
     project_root = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
-    locators_path = os.path.join(project_root, "locators", "state_client.json")
+    locators_path = os.path.join(project_root, "locators", "regular_client.json")
     print(f"Loading locators from: {locators_path}")
     with open(locators_path, "r", encoding="utf-8", errors="replace") as f:
         raw = f.read()
@@ -65,8 +65,11 @@ def load_locators_once(self, request):
     request.cls.cancel_button_add_farmer_xpath = resolve("add_farmer_screen", "cancel_button_add_farmer")
 
     # ── add farm screen ──────────────────────────────────────────────────────
-    request.cls.submit_button_add_farm_xpath = resolve("add_farmer_screen", "submit_button_add_farm")
-    request.cls.cancel_button_add_farm_xpath = resolve("add_farmer_screen", "cancel_button_add_farm")
+    request.cls.farm_name_input_xpath = resolve("add_farm_screen", "farm_name_input")
+    request.cls.acreage_input_xpath = resolve("add_farm_screen", "acreage_input")
+    request.cls.land_unit_input_xpath = resolve("add_farm_screen", "land_unit_input")
+    request.cls.submit_button_add_farm_xpath = resolve("add_farm_screen", "submit_button")
+    request.cls.cancel_button_add_farm_xpath = resolve("add_farm_screen", "cancel_button")
 
     # ── add crop screen ──────────────────────────────────────────────────────
     request.cls.crop_name_dropdown_xpath = resolve("add_crop_screen", "crop_name_dropdown")
@@ -187,7 +190,7 @@ def submit_button_add_farmer(driver, obj, test_flow_steps):
 def submit_button_add_farm(driver, obj, test_flow_steps):
     with allure.step("1. Click Submit button on Add Farm screen"):
         if not smart_click(
-            driver, "Submit button on Add Farm screen", obj.submit_button_add_farmer_xpath, "Submit"
+            driver, "Submit button on Add Farm screen", obj.submit_button_add_farm_xpath, "Submit"
         ):
             pytest.fail("Could not find or click the 'Submit' button on the 'Add Farm' screen.")
         test_flow_steps.append({"step": "Click Submit button on Add Farm screen", "status": "Success"})
@@ -219,11 +222,11 @@ def perennial_crop_name_item(driver, obj, test_flow_steps):
             pytest.fail("Could not find 'Arecanut' in the crop list.")
         test_flow_steps.append({"step": "Click Crop Name item", "status": "Success"})
 
-def seasonal_crop_name_item(driver, obj, test_flow_steps):
+def seasonal_crop_name_item(driver, obj, test_flow_steps, crop_name="Paddy"):
     with allure.step("5. Select seasonal crop from dropdown"):
         # Scrolls the open list until the crop is found: element tree first, then OCR.
-        if not scroll_and_click_text(driver, "crop dropdown", "Paddy", xpath=obj.seasonal_crop_name_item_xpath):
-            pytest.fail("Could not find 'Paddy' in the crop list.")
+        if not scroll_and_click_text(driver, "crop dropdown", crop_name, xpath=obj.seasonal_crop_name_item_xpath):
+            pytest.fail(f"Could not find '{crop_name}' in the crop list.")
         test_flow_steps.append({"step": "Click Crop Name item", "status": "Success"})
 
 def transplanted_btn(driver, obj, test_flow_steps):
@@ -241,10 +244,10 @@ def inter_crop_name_item(driver, obj, test_flow_steps):
             pytest.fail("Could not find 'Bengal Gram' in the inter-crop list.")
         test_flow_steps.append({"step": "Click Inter-Crop Name item", "status": "Success"})
 
-def crop_name_search_input(driver, obj, test_flow_steps):
+def crop_name_search_input(driver, obj, test_flow_steps, crop_name="Paddy"):
     with allure.step("1. Enter Crop Name"):
         if not set_input_value(
-            driver, obj.crop_name_search_input_xpath, "Paddy", element_name="Crop Name input"
+            driver, obj.crop_name_search_input_xpath, crop_name, element_name="Crop Name input"
         ):
             pytest.fail("Could not find or interact with the 'Crop Name' input field.")
         test_flow_steps.append({"step": "Enter Crop Name", "status": "Success"})
